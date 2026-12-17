@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="ui-monospace, SFMono-Regular, monospace">
+  <style>
+    .h{font-size:13px;fill:#24292f;font-weight:700;font-family:system-ui,sans-serif}
+    .t{font-size:12px;fill:#24292f}
+    .s{font-size:11px;fill:#57606a}
+    .code{font-size:12px;fill:#24292f}
+    .bad{fill:#fff5f5;stroke:#cf222e;stroke-width:1.2;rx:8;ry:8}
+    .good{fill:#eaf7ee;stroke:#1a7f37;stroke-width:1.2;rx:8;ry:8}
+    .node{fill:#f6f8fa;stroke:#8c959f;stroke-width:1;rx:6;ry:6}
+    .arr{stroke:#57606a;stroke-width:1.1;fill:none;marker-end:url(#m2))}
+  </style>
+  <defs><marker id="m2" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#57606a"/></marker></defs>
+
+  <text class="h" x="30" y="30">v1: key = line (collides)</text>
+  <rect class="node" x="30" y="50" width="290" height="44"/>
+  <text class="code" x="45" y="77">local v = t.a  +  t.b      -- line 42</text>
+  <rect class="bad" x="30" y="120" width="130" height="44"/>
+  <text class="t" x="95" y="140" text-anchor="middle">site &quot;t.a&quot;</text>
+  <text class="s" x="95" y="156" text-anchor="middle">id = 42</text>
+  <rect class="bad" x="190" y="120" width="130" height="44"/>
+  <text class="t" x="255" y="140" text-anchor="middle">site &quot;t.b&quot;</text>
+  <text class="s" x="255" y="156" text-anchor="middle">id = 42</text>
+  <path class="arr" d="M120,94 L95,120"/><path class="arr" d="M230,94 L255,120"/>
+  <text class="s" x="95" y="190" text-anchor="middle" fill="#cf222e">same bucket</text>
+  <text class="s" x="255" y="190" text-anchor="middle" fill="#cf222e">same bucket</text>
+  <text class="s" x="175" y="215" text-anchor="middle" fill="#cf222e">hits/falls merge → advisor sees fiction</text>
+
+  <text class="h" x="420" y="30">v2: key = sequential site id + kind</text>
+  <rect class="node" x="420" y="50" width="300" height="44"/>
+  <text class="code" x="435" y="77">local v = t.a  +  t.b      -- line 42</text>
+  <rect class="good" x="420" y="120" width="140" height="54"/>
+  <text class="t" x="490" y="140" text-anchor="middle">site &quot;t.a&quot;</text>
+  <text class="s" x="490" y="156" text-anchor="middle">id=7 kind=1 line=42</text>
+  <rect class="good" x="580" y="120" width="140" height="54"/>
+  <text class="t" x="650" y="140" text-anchor="middle">site &quot;t.b&quot;</text>
+  <text class="s" x="650" y="156" text-anchor="middle">id=8 kind=1 line=42</text>
+  <path class="arr" d="M510,94 L490,120"/><path class="arr" d="M620,94 L650,120"/>
+  <text class="s" x="490" y="196" text-anchor="middle" fill="#1a7f37">own counters</text>
+  <text class="s" x="650" y="196" text-anchor="middle" fill="#1a7f37">own counters</text>
+  <text class="s" x="570" y="225" text-anchor="middle" fill="#1a7f37">deterministic per compile; digest-gated</text>
+</svg>

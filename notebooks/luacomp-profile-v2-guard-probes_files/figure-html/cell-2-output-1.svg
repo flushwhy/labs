@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" font-family="ui-monospace, SFMono-Regular, monospace">
+  <defs>
+    <style>
+      .box{fill:#f6f8fa;stroke:#30363d;stroke-width:1.2;rx:10;ry:10}
+      .hot{fill:#eaf7ee;stroke:#1a7f37;stroke-width:1.4;rx:10;ry:10}
+      .cold{fill:#fff5f5;stroke:#cf222e;stroke-width:1.4;rx:10;ry:10}
+      .dec{fill:#fff8e6;stroke:#9a6700;stroke-width:1.4}
+      .t{font-size:13px;fill:#24292f}
+      .s{font-size:11px;fill:#57606a}
+      .arr{stroke:#57606a;stroke-width:1.2;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="95" width="150" height="56"/>
+  <text class="t" x="95" y="120" text-anchor="middle">table.x / t[k]</text>
+  <text class="s" x="95" y="138" text-anchor="middle">emit site</text>
+
+  <polygon class="dec" points="300,70 380,123 300,176 220,123"/>
+  <text class="t" x="300" y="120" text-anchor="middle">guard</text>
+  <text class="s" x="300" y="136" text-anchor="middle">plain + string?</text>
+
+  <rect class="hot" x="470" y="40" width="250" height="56"/>
+  <text class="t" x="595" y="64" text-anchor="middle">HIT: inline load/store</text>
+  <text class="s" x="595" y="82" text-anchor="middle">profile_event(site, kind, line, 0)</text>
+
+  <rect class="cold" x="470" y="150" width="250" height="56"/>
+  <text class="t" x="595" y="174" text-anchor="middle">FALL: lr_index / lr_setindex</text>
+  <text class="s" x="595" y="192" text-anchor="middle">profile_event(site, kind, line, 1)</text>
+
+  <path class="arr" d="M170,123 L220,123"/>
+  <path class="arr" d="M345,95 L470,68"/>
+  <path class="arr" d="M345,150 L470,178"/>
+  <text class="s" x="410" y="72">yes</text>
+  <text class="s" x="410" y="176">no</text>
+
+  <text class="s" x="20" y="240">kind 1 = literal string field probe   ·   kind 2 = runtime-key string probe   ·   same canonical fallback either way</text>
+</svg>
