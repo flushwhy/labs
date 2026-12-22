@@ -229,14 +229,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The open question is the one that actually matters for performance work: <strong>which guards are earning their keep?</strong></p>
 <p>This log documents a small but load-bearing fix: the profiling/advisor key used to be “a source line”. That turns out to be the wrong identity. The fix is <code>luacomp-profile-v2</code> — deterministic per-site ids, per-kind counters, and the same measurement on both literal and runtime-key string probes.</p>
 <style>
-/* Notebook-only warm code palette; other Labs pages remain untouched. */
-body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode,
+/* Notebook-only warm palette; dark surfaces are reserved for fenced code blocks. */
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) pre,
-body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) div.sourceCode {
-  background: #252924 !important; color: #f3eee3 !important;
+body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) pre > code,
+body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) div.sourceCode pre {
+  background-color: #252924 !important;
+  color: #f3eee3 !important;
   border-color: #5c6657 !important;
 }
-body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode code { color: #f3eee3 !important; }
+body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) pre > code {
+  color: #f3eee3 !important;
+}
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .co,
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .ch { color: #c4cbbd !important; }
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .kw,
@@ -248,10 +251,15 @@ body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .st,
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .vs { color: #b7d7bd !important; }
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .op,
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .sourceCode .fu { color: #e8e2d5 !important; }
+/* Inline code stays on the light Labs surface, including code in prose and tables. */
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) p code,
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) li code,
-body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) td code {
-  background: rgba(49, 91, 67, .09) !important; color: #315b43 !important;
+body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) td code,
+body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) :not(pre) > code {
+  color: #274a36 !important;
+  background-color: rgba(49, 91, 67, 0.09) !important;
+  padding: 0.12em 0.35em !important;
+  border-radius: 4px !important;
 }
 /* Override the site's softer global muted tone on this page only. */
 body:has(h1#luacomp-profile-v2-making-guard-probes-measurable) .quarto-title-block .subtitle,
